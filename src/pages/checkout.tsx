@@ -85,7 +85,7 @@ export default function CheckoutPage() {
         email: customer.email.trim(),
         phone: customer.phone.trim()
       })
-      clear()
+      if (result.mode === 'api') clear()
       window.scrollTo({ top: 0 })
     } catch (error) {
       if (error instanceof ApiError && Object.keys(error.fields).length) {
@@ -126,7 +126,7 @@ export default function CheckoutPage() {
             ? `Our sales team will prepare a proforma invoice with prices and availability and contact you at ${receipt.email} or ${receipt.phone}${
                 COMPANY.replyTime ? `, ${COMPANY.replyTime}` : ''
               }. Quote this reference if you call us.`
-            : `Your email app has opened with the request filled in. Send it to ${COMPANY.email} and our sales team will contact you at ${receipt.email} or ${receipt.phone}.`}
+            : `Send the draft to ${COMPANY.email}. If your email app didn’t open, copy the request and paste it into a new email.`}
         </p>
 
         <div className='mt-10 w-full max-w-lg rounded-2xl border border-line bg-white p-6 text-left'>
@@ -142,6 +142,12 @@ export default function CheckoutPage() {
         </div>
 
         <div className='mt-10 flex flex-wrap justify-center gap-3'>
+          {receipt.mode === 'offline' && (
+            <>
+              <CopyButton value={receipt.draft} label='quote request'>Copy quote request</CopyButton>
+              <LinkButton to='/cart' variant='outline'>Back to quote list</LinkButton>
+            </>
+          )}
           <LinkButton to='/shop'>Keep browsing</LinkButton>
           <LinkButton to='/' variant='outline'>
             Back to home

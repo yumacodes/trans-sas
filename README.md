@@ -34,4 +34,4 @@ Setup:
 
 Without `VITE_API_URL` the site runs offline from the bundled list in `src/data/catalog.ts`, and a request opens a pre-filled email to sales@trans-sas.com instead.
 
-The contact form still opens an email; it does not reach the dashboard yet.
+With the API configured, the contact form sends messages to **Website Requests → Contact enquiries** in the dashboard. Without the API, it opens an email draft.

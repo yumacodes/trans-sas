@@ -9,7 +9,7 @@ import type { Enquiry, EnquiryReceipt, Product, ProductRequest, RequestReceipt }
  * With VITE_API_URL set, the catalogue is read live from the system's public routes and a
  * product request becomes a draft proforma there, with a notification to the sales team.
  * Without it (offline development) the bundled catalogue is used and requests open a
- * pre-filled email instead, so nothing a customer sends is lost.
+ * pre-filled email for the customer to send.
  */
 const API_URL = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || ''
 
@@ -153,9 +153,7 @@ export async function submitRequest(req: ProductRequest, names: Record<string, s
 
   const reference = `WEB-${req.submissionKey.slice(0, 6).toUpperCase()}`
 
-  mailto(
-    `Product request ${reference}`,
-    [
+  const draft = [
       `Product request ${reference}`,
       '',
       ...req.lines.map(l => `${l.qty} x ${names[l.sku] ?? l.sku} (${l.sku})`),
@@ -169,12 +167,10 @@ export async function submitRequest(req: ProductRequest, names: Record<string, s
       `Phone: ${customer.phone}`,
       req.delivery === 'delivery' ? `Address: ${customer.address}` : '',
       customer.notes ? `Notes: ${customer.notes}` : ''
-    ]
-      .filter(Boolean)
-      .join('\n')
-  )
+  ].filter(Boolean).join('\n')
+  mailto(`Product request ${reference}`, draft)
 
-  return { reference, mode: 'offline' }
+  return { reference, mode: 'offline', draft }
 }
 
 /**
