@@ -123,7 +123,7 @@ export default function CheckoutPage() {
         </h1>
         <p className='mt-5 max-w-lg text-[17px] leading-relaxed text-muted'>
           {receipt.mode === 'api'
-            ? `Our sales team will prepare a proforma invoice with prices and availability and contact you at ${receipt.email} or ${receipt.phone}${
+            ? `A confirmation from ${COMPANY.email} is on its way to ${receipt.email}. Our sales team will prepare a proforma invoice with prices and availability and contact you at ${receipt.email} or ${receipt.phone}${
                 COMPANY.replyTime ? `, ${COMPANY.replyTime}` : ''
               }. Quote this reference if you call us.`
             : `Send the draft to ${COMPANY.email}. If your email app didn’t open, copy the request and paste it into a new email.`}
