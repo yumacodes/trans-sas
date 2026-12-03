@@ -44,7 +44,9 @@ export type ProductRequest = {
   lines: { sku: string; qty: number }[]
 }
 
-export type RequestReceipt = { reference: string; mode: 'api' | 'offline' }
+export type RequestReceipt =
+  | { reference: string; mode: 'api' }
+  | { reference: string; mode: 'offline'; draft: string }
 
 export const ENQUIRY_TOPICS = ['general', 'quotation', 'sourcing', 'repairs', 'tender', 'other'] as const
 export type EnquiryTopic = (typeof ENQUIRY_TOPICS)[number]
