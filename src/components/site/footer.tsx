@@ -124,7 +124,15 @@ export function Footer() {
           <p>
             © {year} {COMPANY.legalName}
           </p>
-          <p>Established {COMPANY.founded} · Accra, Ghana</p>
+          <p className='flex flex-wrap gap-x-4 gap-y-1'>
+            <Link to='/privacy' className='hover:text-white'>
+              Privacy policy
+            </Link>
+            <Link to='/terms' className='hover:text-white'>
+              Terms of sale
+            </Link>
+            <span>Established {COMPANY.founded} · Accra, Ghana</span>
+          </p>
         </div>
       </div>
     </footer>

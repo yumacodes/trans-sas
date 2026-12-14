@@ -19,6 +19,8 @@ const ServicesPage = lazy(() => import('@/pages/services'))
 const TeamPage = lazy(() => import('@/pages/team'))
 const ContactPage = lazy(() => import('@/pages/contact'))
 const NotFoundPage = lazy(() => import('@/pages/not-found'))
+const PrivacyPage = lazy(() => import('@/pages/legal').then(m => ({ default: m.PrivacyPage })))
+const TermsPage = lazy(() => import('@/pages/legal').then(m => ({ default: m.TermsPage })))
 
 const page = (Page: React.ComponentType) => (
   <Suspense fallback={<div className='min-h-[60vh]' aria-busy='true' />}>
@@ -53,6 +55,8 @@ const router = createBrowserRouter([
       // Hidden until data/team.ts holds real people instead of the template entries.
       { path: '/team', element: hasTeam ? page(TeamPage) : <Navigate to='/about' replace /> },
       { path: '/contact', element: page(ContactPage) },
+      { path: '/privacy', element: page(PrivacyPage) },
+      { path: '/terms', element: page(TermsPage) },
       { path: '*', element: page(NotFoundPage) }
     ]
   }
